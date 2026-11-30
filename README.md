@@ -99,4 +99,20 @@ GameDojo code is available for non-commercial scientific research under the [Gam
 }
 ```
 
-We also invite you to explore and cite [Gamer](https://mihoyo-gamer.github.io/), [GameScaling](https://gamescaling.github.io/), and [Survey: Towards Generalist Game Agents](https://github.com/THUSI-Lab/Awesome-LFMs-Play-Games).
+## Related Work
+
+Explore our series on generalist game agents, from a survey of the field to scalable training and interactive evaluation. Follow the GitHub repositories for new papers, code, and updates.
+
+### Towards Generalist Game Agents
+
+A survey of foundation models in virtual worlds, covering methods, environments, datasets, evaluation, and open challenges.
+
+[Project Page](https://thusi-lab.github.io/Awesome-LFMs-Play-Games/) · [GitHub](https://github.com/THUSI-Lab/Awesome-LFMs-Play-Games) · [Paper](https://arxiv.org/abs/2605.09965)
+
+### GameScaling
+
+Continued pre-training on diverse keyboard-and-mouse gameplay to study how data, world diversity, and model size shape generalist game agents.
+
+[Project Page](https://gamescaling.github.io/) · [GitHub](https://github.com/THUSI-Lab/GameScaling) · [Models](https://huggingface.co/THUSI-Lab/GameScaling) · [Paper](https://arxiv.org/abs/2610.28698)
+
+We also invite you to explore and cite [Gamer](https://mihoyo-gamer.github.io/).
