@@ -101,7 +101,7 @@ GameDojo code is available for non-commercial scientific research under the [Gam
 
 ## Related Work
 
-Explore our series on generalist game agents, from a survey of the field to scalable training and interactive evaluation. Follow the GitHub repositories for new papers, code, and updates.
+Explore our series on generalist game agents, spanning surveys, scalable training, long-horizon real-time agents, and interactive evaluation. Follow the GitHub repositories for new papers, code, and updates.
 
 ### Towards Generalist Game Agents
 
@@ -115,4 +115,8 @@ Continued pre-training on diverse keyboard-and-mouse gameplay to study how data,
 
 [Project Page](https://gamescaling.github.io/) · [GitHub](https://github.com/THUSI-Lab/GameScaling) · [Models](https://huggingface.co/THUSI-Lab/GameScaling) · [Paper](https://arxiv.org/abs/2610.28698)
 
-We also invite you to explore and cite [Gamer](https://mihoyo-gamer.github.io/).
+### Gamer
+
+A generalist vision-language-action model for long-horizon, real-time gameplay, combining keyboard-and-mouse control, sparse reasoning, persistent memory, and online reinforcement learning.
+
+[Project Page](https://mihoyo-gamer.github.io/) · [GitHub](https://github.com/RainBowLuoCS/Gamer) · [Paper](https://arxiv.org/abs/2611.18397) · [Hugging Face Paper](https://huggingface.co/papers/2611.18397)
