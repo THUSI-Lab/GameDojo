@@ -14,7 +14,7 @@
 
 ## News
 
-🎉 **GameDojo-Data is out!** [Explore 600+ hours of gameplay trajectories](https://huggingface.co/datasets/THUSI-Lab/GameDojo/viewer/default/train).
+- **2026-12-02** · 🎉 **GameDojo-Data is out!** [Explore 600+ hours of gameplay trajectories](https://huggingface.co/datasets/THUSI-Lab/GameDojo/viewer/default/train).
 
 GameDojo evaluates interactive agents on 120 boss encounters across 20 game environments. It provides computer-use and semantic action interfaces, as well as real-time and time-paused interaction, to study how action abstraction and time constraints affect performance.
 
