@@ -17,7 +17,11 @@ GameDojo evaluates interactive agents on 120 boss encounters across 20 game envi
 ## To-do
 
 - [x] Release the benchmark environments, training interfaces and PPO example, and evaluation harness.
-- [ ] Release the 600-hour GameDojo-Data trajectory dataset.
+- [x] Release the 600-hour GameDojo-Data trajectory dataset.
+
+## Dataset
+
+The GameDojo-Data release is complete. The public dataset contains 44,509 gameplay episodes totaling 604.69 hours across 120 boss encounters in 20 games. Browse the [Dataset Viewer](https://huggingface.co/datasets/THUSI-Lab/GameDojo/viewer/default/train) or download the [recordings](https://huggingface.co/datasets/THUSI-Lab/GameDojo/tree/main/dataset).
 
 ## Download and set up
 
