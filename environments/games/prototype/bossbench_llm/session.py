@@ -13,10 +13,14 @@ from .lumine import strip_thoughts
 
 
 class Session:
-    def __init__(self, system_prompt, window=20, user_text=None):
+    def __init__(self, system_prompt, window=20, user_text=None, evict_chunk=1):
         if window < 0:
             raise ValueError("window must be >= 0")
+        evict_chunk = int(evict_chunk)
+        if evict_chunk < 1:
+            raise ValueError("evict_chunk must be >= 1")
         self.system_prompt, self.window, self.user_text = system_prompt, int(window), user_text
+        self.evict_chunk = evict_chunk
         self.pairs = deque()
         self.thought = None
         self.flushes = 0
@@ -49,5 +53,7 @@ class Session:
             self.flushes += 1
         if self.window:
             self.pairs.append((data_url, action_only.strip()))
-            while len(self.pairs) > self.window:
-                self.pairs.popleft()
+            over = len(self.pairs) - self.window
+            if over > 0:
+                for _ in range(min(max(over, self.evict_chunk), len(self.pairs))):
+                    self.pairs.popleft()
