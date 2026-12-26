@@ -79,7 +79,8 @@ def run_episode(case_id, seed, options, args, policy, out_dir):
         obs, info = g.reset(seed, options)
         provenance = g.provenance()
         max_steps = args.max_steps or int(math.ceil((provenance.get("max_seconds") or 600) / 0.2)) + 2
-        session = Session(system, window=args.history, user_text=args.user_text)
+        session = Session(system, window=args.history, user_text=args.user_text,
+                          evict_chunk=getattr(args, "history_evict_chunk", 1))
         turn = Turn(case_id=case_id, game=game, format=args.format, mouse_kind=kind,
                     lumine_keys=prompting.lumine_keys(game), vocab=getattr(g, "vocab", None))
         done = False
@@ -149,6 +150,7 @@ def run_episode(case_id, seed, options, args, policy, out_dir):
         "created": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "case_id": case_id, "game": game, **(provenance or {}), "format": args.format, "lang": args.lang,
         "thinking": args.thinking, "counters": args.counters, "history": args.history,
+        "history_evict_chunk": getattr(args, "history_evict_chunk", 1),
         "image_size": args.image_size, "jpeg_quality": args.jpeg_quality, "time_mode": args.time,
         "lenient": args.lenient if args.format == "lumine" else True, "mouse_kind": kind,
         "seed": seed, "options": options, "policy": policy.describe(),
@@ -208,6 +210,8 @@ def main(argv=None):
     p.add_argument("--policy-seed", type=int, default=0)
     p.add_argument("--replay", help="bossbench/policy-replay@1 file for --policy replay (sets case/seed/options)")
     p.add_argument("--history", type=int, default=20, help="image-action pairs kept in context (Lumine: 20)")
+    p.add_argument("--history-evict-chunk", type=int, default=1,
+                   help="pairs dropped at once when history exceeds --history (>1 preserves prefix KV cache)")
     p.add_argument("--image-size", default="1280x720", help="WxH sent to the model, or 'native' (854x480)")
     p.add_argument("--jpeg-quality", type=int, default=90)
     p.add_argument("--user-text", help="optional text placed before each frame (Lumine sends the image only)")
@@ -218,6 +222,10 @@ def main(argv=None):
     p.add_argument("--save-frames", action="store_true", help="keep every JPEG sent to the model")
     p.add_argument("--out", default="runs", help="output directory (a new timestamped folder is created inside)")
     args = p.parse_args(argv)
+    if args.history < 0:
+        raise SystemExit("--history must be >= 0")
+    if args.history_evict_chunk < 1:
+        raise SystemExit("--history-evict-chunk must be >= 1")
     if args.max_tokens is None:
         args.max_tokens = 512 if args.thinking else 128
     jobs = []
